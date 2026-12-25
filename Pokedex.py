@@ -62,8 +62,9 @@ print(pokedex.keys())
 print("\n===== POKEDEX =====")
 print(f"\nName: {pokedex['name'].capitalize()}\n")
 print(f"|-- ID: {pokedex["id"]}")
-print(f"|-- Height: {pokedex["height"]}")
-print(f"|-- Weight: {pokedex["weight"]} kgs")
+# PokeAPI gives height in tenths of a meter and weight in tenths of a kilogram
+print(f"|-- Height: {pokedex["height"] / 10} m")
+print(f"|-- Weight: {pokedex["weight"] / 10} kg")
 
 #print("\n|--Forms")
 #for form in pokedex['forms']:

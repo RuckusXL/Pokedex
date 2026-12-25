@@ -40,8 +40,8 @@ Pokemon: Pikachu
 Name: Pikachu
 
 |-- ID: 25
-|-- Height: 4
-|-- Weight: 60 kgs
+|-- Height: 0.4 m
+|-- Weight: 6.0 kg
 
 |--Abilities
 |-- Static
@@ -58,12 +58,10 @@ This example is shortened. The full list of moves is much longer, and forms and 
 
 ## Known issues
 
-- Height and weight are shown in PokeAPI's own units, tenths of a meter and tenths of a kilogram. The `kgs` label is wrong: Pikachu's `60` means 6.0 kg.
 - A line of raw field names is printed before the results.
 
 ## Planned improvements
 
-- [ ] Convert height to meters and weight to kilograms
 - [ ] Remove the leftover debug output and unused code
 - [ ] Show types and base stats
 
