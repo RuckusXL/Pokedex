@@ -10,8 +10,11 @@ def get_pokemon_info(name):
 
     if response.status_code == 200:
         return response.json()
+    elif response.status_code == 404:
+        print(f"No Pokemon called '{name}' was found. Check the spelling and try again.\n")
+        return None
     else:
-        print(f"Failed to retrieve data {response.status_code}")
+        print(f"Failed to retrieve data {response.status_code}\n")
         return None
 
 
@@ -42,9 +45,14 @@ def get_pokemon_moves(name):
     else:
         return None
     
-name = input("Pokemon: ").lower()
+# Keep asking until a Pokemon is found
+pokedex = None
+while pokedex is None:
+    # PokeAPI writes names like "Mr. Mime" as "mr-mime"
+    name = input("Pokemon: ").strip().lower().replace(".", "").replace(" ", "-")
+    if name:
+        pokedex = get_pokemon_info(name)
 
-pokedex = get_pokemon_info(name)
 ability = get_pokemon_ability(name)
 move = get_pokemon_moves(name)
 #form = get_pokemon_form(name)
