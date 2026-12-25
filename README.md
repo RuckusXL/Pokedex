@@ -56,13 +56,8 @@ Moves
 
 This example is shortened. The full list of moves is much longer, and forms and locations come after it.
 
-## Known issues
-
-- A line of raw field names is printed before the results.
-
 ## Planned improvements
 
-- [ ] Remove the leftover debug output and unused code
 - [ ] Show types and base stats
 
 ## Credits

@@ -1,4 +1,4 @@
-#This is my attempt at creating a tree in python
+#A command-line Pokedex that looks up Pokemon using PokeAPI
 
 import requests
 
@@ -18,33 +18,6 @@ def get_pokemon_info(name):
         return None
 
 
-def get_pokemon_ability(name):
-    url = f"{base_url}ability/{name}"
-    response = requests.get(url)
-
-    if response.status_code == 200:
-        return response.json()
-    else:
-        return None
-
-def get_pokemon_moves(name):
-    url = f"{base_url}move/{name}"
-    response = requests.get(url)
-
-    if response.status_code == 200:
-        return response.json()
-    else: 
-        return None
-
-#def get_pokemon_form(name):
-    url = f"{base_url}pokemon-form/132/{name}"
-    response = requests.get(url)
-
-    if response.status_code == 200:
-        return response.json()
-    else:
-        return None
-    
 # Keep asking until a Pokemon is found
 pokedex = None
 while pokedex is None:
@@ -53,12 +26,6 @@ while pokedex is None:
     if name:
         pokedex = get_pokemon_info(name)
 
-ability = get_pokemon_ability(name)
-move = get_pokemon_moves(name)
-#form = get_pokemon_form(name)
-
-print(pokedex.keys())
-
 print("\n===== POKEDEX =====")
 print(f"\nName: {pokedex['name'].capitalize()}\n")
 print(f"|-- ID: {pokedex["id"]}")
@@ -66,10 +33,6 @@ print(f"|-- ID: {pokedex["id"]}")
 print(f"|-- Height: {pokedex["height"] / 10} m")
 print(f"|-- Weight: {pokedex["weight"] / 10} kg")
 
-#print("\n|--Forms")
-#for form in pokedex['forms']:
-    #print(f"|-- {form['forms']['name']}")
-    
 print("\n|--Abilities")
 for ability in pokedex['abilities']:
     print(f"|-- {ability['ability']['name'].capitalize()}")
