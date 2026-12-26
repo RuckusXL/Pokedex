@@ -33,6 +33,10 @@ print(f"|-- ID: {pokedex["id"]}")
 print(f"|-- Height: {pokedex["height"] / 10} m")
 print(f"|-- Weight: {pokedex["weight"] / 10} kg")
 
+print("\n|-- Types")
+for type_info in pokedex['types']:
+    print(f"|-- {type_info['type']['name'].capitalize()}")
+
 print("\n|--Abilities")
 for ability in pokedex['abilities']:
     print(f"|-- {ability['ability']['name'].capitalize()}")
