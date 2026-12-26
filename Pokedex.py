@@ -37,6 +37,12 @@ print("\n|-- Types")
 for type_info in pokedex['types']:
     print(f"|-- {type_info['type']['name'].capitalize()}")
 
+print("\n|-- Base Stats")
+for stat in pokedex['stats']:
+    # Turn "special-attack" into "Special Attack"
+    stat_name = stat['stat']['name'].replace("-", " ").title().replace("Hp", "HP")
+    print(f"|-- {stat_name}: {stat['base_stat']}")
+
 print("\n|--Abilities")
 for ability in pokedex['abilities']:
     print(f"|-- {ability['ability']['name'].capitalize()}")

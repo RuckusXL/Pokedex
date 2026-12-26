@@ -7,7 +7,7 @@ I built this to practice calling a web API, reading JSON, and printing nested da
 ## What it shows
 
 - ID, height and weight
-- Types
+- Types and base stats
 - Abilities
 - Every move the Pokemon can learn
 - Its form
@@ -47,6 +47,14 @@ Name: Pikachu
 |-- Types
 |-- Electric
 
+|-- Base Stats
+|-- HP: 35
+|-- Attack: 55
+|-- Defense: 40
+|-- Special Attack: 50
+|-- Special Defense: 50
+|-- Speed: 90
+
 |--Abilities
 |-- Static
 |-- Lightning-rod
@@ -62,7 +70,8 @@ This example is shortened. The full list of moves is much longer, and forms and 
 
 ## Planned improvements
 
-- [ ] Show base stats
+- [ ] Show a clear message when there is no internet connection
+- [ ] Look up another Pokemon without restarting the program
 
 ## Credits
 
